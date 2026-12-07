@@ -19,9 +19,9 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">{f.company}</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
               <li><Link href={home} className="hover:text-sky">{dict.nav.home}</Link></li>
-              <li><Link href={`${home}#about`} className="hover:text-sky">{dict.nav.about}</Link></li>
-              <li><Link href={`${home}#direction`} className="hover:text-sky">{dict.direction.title}</Link></li>
-              <li><Link href={`${home}#contact`} className="hover:text-sky">{dict.nav.contact}</Link></li>
+              <li><Link href={`${home}/about`} className="hover:text-sky">{dict.nav.about}</Link></li>
+              <li><Link href={`${home}/projects`} className="hover:text-sky">{dict.nav.projects}</Link></li>
+              <li><Link href={`${home}/contact`} className="hover:text-sky">{dict.nav.contact}</Link></li>
             </ul>
           </div>
           <div>
@@ -46,8 +46,8 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
         <div className="mx-auto mt-14 flex max-w-7xl flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/45 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} {dict.company.legal}. {f.rights}</p>
           <div className="flex gap-5">
-            <a href="#" className="hover:text-white">{f.privacy}</a>
-            <a href="#" className="hover:text-white">{f.terms}</a>
+            <Link href={`${home}/privacy-policy`} className="hover:text-white">{f.privacy}</Link>
+            <Link href={`${home}/terms`} className="hover:text-white">{f.terms}</Link>
           </div>
         </div>
         <p className="mx-auto mt-4 max-w-7xl text-[11px] text-white/35">{f.sample}</p>

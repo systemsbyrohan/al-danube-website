@@ -25,7 +25,7 @@ export default function Header({ lang, dict }: Props) {
 
   const links = [
     { href: home, label: dict.nav.home, active: pathname === home },
-    { href: `${home}#about`, label: dict.nav.about },
+    { href: `${home}/about`, label: dict.nav.about, active: pathname.endsWith("/about") },
   ];
 
   return (
@@ -94,7 +94,7 @@ export default function Header({ lang, dict }: Props) {
                 );
               })}
               <div>
-                <Link href={`${home}#about`} className="group/card block">
+                <Link href={`${home}/about`} className="group/card block">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-sand">
                     <Image src="/images/meeting.jpg" alt="" fill sizes="240px" className="object-cover transition-transform duration-500 group-hover/card:scale-105" />
                   </div>
@@ -102,9 +102,9 @@ export default function Header({ lang, dict }: Props) {
                 </Link>
                 <ul className="mt-2 space-y-1.5">
                   {[
-                    { label: dict.nav.about, href: `${home}#about` },
-                    { label: dict.direction.title, href: `${home}#direction` },
-                    { label: dict.nav.contact, href: `${home}#contact` },
+                    { label: dict.nav.about, href: `${home}/about` },
+                    { label: dict.nav.projects, href: `${home}/projects` },
+                    { label: dict.nav.contact, href: `${home}/contact` },
                   ].map((sub) => (
                     <li key={sub.label}>
                       <Link href={sub.href} className="text-[13px] text-muted transition-colors hover:text-brand">
@@ -117,12 +117,20 @@ export default function Header({ lang, dict }: Props) {
             </div>
           </div>
         </div>
-        <Link
-          href={`${home}#contact`}
-          className="rounded-full px-4 py-2 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
-        >
-          {dict.nav.contact}
-        </Link>
+        {[
+          { href: `${home}/projects`, label: dict.nav.projects },
+          { href: `${home}/contact`, label: dict.nav.contact },
+        ].map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              pathname === l.href ? "bg-white text-navy" : "text-white/85 hover:bg-white/10 hover:text-white"
+            }`}
+          >
+            {l.label}
+          </Link>
+        ))}
       </nav>
 
       <div className="flex items-center gap-2">
@@ -137,7 +145,7 @@ export default function Header({ lang, dict }: Props) {
           <span className="sm:hidden">{other === "ar" ? "ع" : "EN"}</span>
         </Link>
         <Link
-          href={`${home}#contact`}
+          href={`${home}/contact`}
           className="hidden items-center gap-1.5 sm:flex"
         >
           <span className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink">{dict.nav.cta}</span>
@@ -181,12 +189,15 @@ export default function Header({ lang, dict }: Props) {
                 {d.name}
               </Link>
             ))}
-            <Link href={`${home}#contact`} onClick={() => setOpen(false)} className="mt-6 py-2">
+            <Link href={`${home}/projects`} onClick={() => setOpen(false)} className="mt-6 py-2">
+              {dict.nav.projects}
+            </Link>
+            <Link href={`${home}/contact`} onClick={() => setOpen(false)} className="py-2">
               {dict.nav.contact}
             </Link>
           </nav>
           <Link
-            href={`${home}#contact`}
+            href={`${home}/contact`}
             onClick={() => setOpen(false)}
             className="mt-auto rounded-full bg-white py-4 text-center font-semibold text-navy"
           >

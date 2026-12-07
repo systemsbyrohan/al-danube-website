@@ -12,3 +12,7 @@ export const divisionSlugs = Object.keys(en.pages) as DivisionSlug[];
 export const isDivision = (value: string): value is DivisionSlug => (divisionSlugs as string[]).includes(value);
 
 export type { Dict, DivisionSlug };
+
+import { extra, type Extra } from "./extra";
+export const getExtra = (locale: Locale): Extra => extra[locale];
+export type { Extra };
