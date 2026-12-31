@@ -12,6 +12,8 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -23,7 +25,18 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   return {
     title: dict.meta.title,
     description: dict.meta.description,
-    alternates: { languages: { en: "/en", ar: "/ar" } },
+    metadataBase: new URL(process.env.SITE_URL ?? (base ? "https://systemsbyrohan.github.io" : "https://al-danube-website-demo1.vercel.app")),
+    alternates: { languages: { en: `${base}/en/`, ar: `${base}/ar/` } },
+    icons: { icon: `${base}/favicon.ico`, apple: `${base}/apple-icon.png` },
+    openGraph: {
+      type: "website",
+      siteName: dict.meta.title,
+      title: dict.meta.title,
+      description: dict.meta.description,
+      locale: lang === "ar" ? "ar_OM" : "en_OM",
+      images: [{ url: `${base}/og.jpg`, width: 1200, height: 630 }],
+    },
+    twitter: { card: "summary_large_image", images: [`${base}/og.jpg`] },
   };
 }
 
